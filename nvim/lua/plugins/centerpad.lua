@@ -1,0 +1,52 @@
+return {}
+-- return {
+--   -- add centerpad. Make single buffer shows at center of the screen.
+--   -- Save you neck, save you eyes, save your health, save your money, save your life.
+--     {
+--       'smithbm2316/centerpad.nvim',
+--       config = function()
+--         local centerpad = require('centerpad')
+--
+--         -- Calculate padding as one third of nvim window width
+--         local function calculate_padding()
+--           local width = vim.o.columns
+--           local centerwidth = 150
+--           return math.floor((width - centerwidth) / 2)
+--         end
+--
+--         -- Initialize centerpad with padding 1/3 of window width when only one buffer window is open
+--         local function update_centerpad()
+--           local wins = vim.api.nvim_list_wins()
+--           if #wins == 1 then
+--             local pad_size = calculate_padding()
+--             centerpad.toggle( { leftpad = pad_size, rightpad = pad_size } )
+--           elseif #wins > 4 then 
+--             centerpad.toggle()
+--           end
+--         end
+--
+--         -- Auto commands to update centerpad on WinNew to handle buffer windows change
+--         vim.api.nvim_create_autocmd({ 'WinNew' }, {
+--           callback = update_centerpad,
+--         })
+--
+--         -- Toggle centerpad when a window is closed: if windows number == 2 and centerpad is deactivated
+--         vim.api.nvim_create_autocmd({ 'WinClosed' }, {
+--           callback = function()
+--             local wins = vim.api.nvim_list_wins()
+--             if #wins == 2 then
+--               -- Delay toggle to ensure the close operation has fully completed
+--               vim.schedule(function()
+--                 local pad_size = calculate_padding()
+--                 centerpad.toggle( { leftpad = pad_size, rightpad = pad_size } )
+--               end)
+--             end
+--           end,
+--         })
+--
+--         -- Call once on startup
+--         update_centerpad()
+--       end,
+--     }
+-- }
+--
